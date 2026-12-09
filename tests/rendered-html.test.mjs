@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 test("renders the DRATOS landing page", async () => {
@@ -41,7 +42,10 @@ test("renders the DRATOS landing page", async () => {
   assert.match(html, /id="due-diligence"/i);
   assert.match(html, /id="rastreabilidade"/i);
   assert.match(html, /dratos-due-diligence-v26\.png/i);
-  assert.match(html, /dratos-hero-cinemagraph-v26\.mp4/i);
+  assert.match(html, /class="hero-photo"/i);
+  assert.doesNotMatch(html, /hero-cinemagraph|dratos-hero-cinemagraph-v26\.mp4/i);
+  const pageSource = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  assert.match(pageSource, /DRATOS_Institucional_V8\.mp4/i);
   assert.doesNotMatch(html, /Quem você quer analisar\?|Iniciar análise|Empresa \/ CNPJ \/ CPF/i);
   assert.match(html, /dratos-platform-structured\.webp/i);
   assert.match(html, /dratos-traceability\.webp/i);

@@ -4,12 +4,12 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 
 const chapters = [
   { time: 0, label: "Visão DRATOS", index: "01" },
-  { time: 23, label: "Requisição e autoria", index: "02" },
-  { time: 46, label: "RiskAI e negociação", index: "03" },
-  { time: 71, label: "Aprovação e assinatura", index: "04" },
-  { time: 96, label: "Obrigações e performance", index: "05" },
-  { time: 124, label: "Dossiê auditável", index: "06" },
-  { time: 148, label: "Decisão executiva", index: "07" },
+  { time: 21, label: "Requisição e autoria", index: "02" },
+  { time: 42, label: "RiskAI e negociação", index: "03" },
+  { time: 64, label: "Aprovação e assinatura", index: "04" },
+  { time: 87, label: "Obrigações e performance", index: "05" },
+  { time: 113, label: "Dossiê auditável", index: "06" },
+  { time: 134, label: "Decisão executiva", index: "07" },
 ];
 
 export default function Home() {
@@ -23,7 +23,6 @@ export default function Home() {
   const [submittingDemo, setSubmittingDemo] = useState(false);
   const [demoStatus, setDemoStatus] = useState<{ type: "success" | "error"; message: string } | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const heroVideoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     if (!player && !demo) return;
@@ -41,23 +40,6 @@ export default function Home() {
       (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
     setTheme(initial);
     document.documentElement.dataset.theme = initial;
-  }, []);
-
-  useEffect(() => {
-    const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
-    const syncHeroMotion = () => {
-      const video = heroVideoRef.current;
-      if (!video) return;
-      if (motionPreference.matches) {
-        video.pause();
-        video.currentTime = 0;
-      } else {
-        void video.play().catch(() => undefined);
-      }
-    };
-    syncHeroMotion();
-    motionPreference.addEventListener("change", syncHeroMotion);
-    return () => motionPreference.removeEventListener("change", syncHeroMotion);
   }, []);
 
   function toggleTheme() {
@@ -151,21 +133,7 @@ export default function Home() {
       </header>
 
       <section className="hero" id="inicio">
-        <div className="hero-photo hero-photo-fallback" aria-hidden="true" />
-        <video
-          ref={heroVideoRef}
-          className="hero-cinemagraph"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="/images/dratos-hero-corporativa-v10.png"
-          aria-hidden="true"
-          tabIndex={-1}
-        >
-          <source src="/media/dratos-hero-cinemagraph-v26.mp4" type="video/mp4" />
-        </video>
+        <div className="hero-photo" aria-hidden="true" />
         <div className="hero-overlay" aria-hidden="true" />
         <div className="hero-glow" />
         <div className="hero-copy">
@@ -642,14 +610,14 @@ export default function Home() {
                 onTimeUpdate={trackVideo}
                 onError={() => setVideoError(true)}
               >
-                <source src="/media/VID.mp4?v=20260821" type="video/mp4" />
+                <source src="/media/DRATOS_Institucional_V8.mp4" type="video/mp4" />
               </video>
               {videoError && (
                 <div className="video-error" role="alert">
                   <b>Não foi possível iniciar o vídeo automaticamente.</b>
                   <span>Abra o arquivo diretamente ou tente novamente.</span>
                   <a
-                    href="/media/VID.mp4?v=20260821"
+                    href="/media/DRATOS_Institucional_V8.mp4"
                     target="_blank"
                     rel="noreferrer"
                   >
